@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+    </style>
+</head>
+<body>
+<h2>This is student page !!</h2>
+<br>
+<a th:href="@{/}">Home</a>
+<a th:href="@{/teacher}">Teacher</a>
+<a th:href="@{/student/form}">Student Form</a>
+<br>
+<p th:text="${someText}"></p>
+<p th:text="${studentDto.fullName}"></p>
+<p th:text="${studentDto.email}"></p>
+<p th:text="${studentDto.mobileNumber}"></p>
+<p th:text="${studentDto.status ? 'ACTIVE':'INACTIVE'}"></p>
+
+<br>
+
+<table>
+    <tr>
+        <th>SN</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Mobile Number</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="studentDto,i : ${studentDtoList}">
+        <td th:text="${i.index}"></td>
+        <td th:text="${studentDto.fullName}"></td>
+        <td th:text="${studentDto.email}"></td>
+        <td th:text="${studentDto.mobileNumber}"></td>
+        <td th:text="${studentDto.status ? 'ACTIVE':'INACTIVE'}"></td>
+        <td><a th:href="@{student/edit/}+${i.index +1}">Edit</a> | <a th:href="@{student/delete}+'?id='+${i.index +1}">Delete</a></td>
+    </tr>
+
+
+</table>
+</body>
+</html>
